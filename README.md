@@ -53,3 +53,4 @@ The engine is currently at the **Feature-Rich Internal Alpha / Pre-Release** sta
 2. **Full Vulkan 1.3 Backend:** Completing the Vulkan 1.3 RHI implementation beyond the current RHI interfaces and hooks.
 3. **AI Solvers:** Advanced AI navigation, steering, and solver modules.
 4. **Release Packaging & Benchmarks:** Multi-entity stress benchmarks and public binary release for 8.0.
+5. **And Much More:** Additional rendering, editor, tooling, and engine capabilities are planned and will be added on the road to the full RLengine 8.0 release.

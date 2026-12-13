@@ -45,13 +45,13 @@ The engine is currently at the **Feature-Rich Internal Alpha / Pre-Release** sta
 - **Path Tracer 8.0 (CPU Ray & Path Tracing):** Multi-threaded progressive path tracer with **Two-Level BVH (TLAS + BLAS)**, diffuse/glossy/metallic bounces, shadow rays, ACES tone mapping, PPM export, and `rl_raytrace_scene_ray` C-ABI.
 - **AI Boids 10k:** `BoidsSolver` accelerated with a **3D Spatial Hash Grid** supporting up to 10,000 boids in real time.
 
-### 2. Procedural World Generator 8.0
+### 3. Procedural World Generator 8.0
 - **Continuous 3D Terrain Mesh (`80×80` vertices)** via `Mesh::CreateFromData` using Domain-Warped Ridged Multifractal + FBM noise, central-difference 3D normals, slope/height-aware vertex colors, and reflective `WaterSurface`.
 - **4 Biomes:** `Alpine Mountains`, `Cyber City` (multi-tier neon towers, roads, `PointLight` street lamps), `Alien Archipelago` (tilted glowing crystal clusters), and `Floating Islands`.
 - **Safe GPU Resource Retention:** Deferred GPU mesh retention (`RetainMeshSafe`) prevents DirectX 12 use-after-free crashes when regenerating or clearing worlds.
 - **Auto-Frame Camera**, optional static physics colliders, biome sky/fog presets, and 1-click world clearing.
 
-### 3. Engine Core, Scripting & Sub-Engines
+### 4. Engine Core, Scripting & Sub-Engines
 - **ECS & Serialization:** Sparse-set ECS, JSON & Binary (v5) scene serialization, `PrefabSystem`.
 - **Physics & Audio:** RigidBody (`Static`/`Dynamic`/`Kinematic`), Box/Sphere/Capsule colliders, Distance/Hinge/Fixed joints, Ragdoll chains, Raycast, and 3D Spatial Audio (`miniaudio`).
 - **Lua 5.4 Entity Scripting:** `ScriptComponent` with `OnStart(self)` / `OnUpdate(self, dt)` executing live in both DX12 and DX11 simulation loops.

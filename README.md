@@ -1,9 +1,15 @@
 # RLengine 8.0 — Current Development Situation
 
-> **Status:** Early / Active Foundation & Editor Modernization (Pre-Release)  
-> **Updated:** December 12, 2026  
+> **Status:** Active Internal Alpha / Editor & Rendering Modernization (Pre-Release)  
+> **Updated:** December 13, 2026  
 > **Target Platform:** Windows x64 (C++23, CMake, MSVC)  
-> **Primary Backends:** DirectX 12 (Primary) + DirectX 11 (Fallback / Legacy / Wine) + RHI Abstraction (`Vulkan13` hooks)
+> **Primary Backends:** DirectX 12 (Primary) + DirectX 11 (Fallback / Legacy / Wine) + Vulkan 1.3 RHI
+
+---
+
+## Editor Preview (Current Build)
+
+![RLengine 8.0 Editor Preview](media/rlengine8_editor_preview.png)
 
 ---
 
@@ -20,8 +26,8 @@ The engine is currently at the **Feature-Rich Internal Alpha / Pre-Release** sta
 ### 1. Blender-Style 3D Editor
 - **6 Working Workspaces:**
   - **Layout:** Standard scene editing with Outliner, Inspector, Content Browser, Timeline, Status Bar, and 3D Viewport.
-  - **Modeling:** Automatically switches to `Edit Mode` and opens **Modeling Studio 8.0** (procedural builders: `Cube`, `Sphere`, `Plane`, `Stairs (5x)`, `Arch Gate`, `Pillar Row (4x)`; mesh/transform ops: `Snap Y=0`, `Center XZ`, `Mirror X/Z`, `Wireframe`; `Linear Array Modifier`).
-  - **Shading:** Switches viewport to `MaterialPreview` and opens **Shading & Material Node Studio 8.0** (1-click PBR presets: `Chrome`, `Gold`, `Matte Plastic`, `Cyber Neon`, `Obsidian`, `Emerald`, `Copper`, `Stone`; live Principled BSDF parameters; World Lighting & Post-FX presets).
+  - **Modeling:** Automatically switches to `Edit Mode` and opens **Modeling Studio 8.0** (procedural builders: `Cube`, `Sphere`, `Plane`, `Stairs (5x)`, `Arch Gate`, `Pillar Row (4x)`; mesh/transform ops: `Snap Y=0`, `Center XZ`, `Mirror X/Z`, `Wireframe`; `Linear Array Modifier`; **Laser Plane Cut / Mesh Slicer** splitting meshes into two physical rigid bodies).
+  - **Shading:** Switches viewport to `MaterialPreview` and opens **Shading & Material Node Studio 8.0** (interactive **Material Node Graph** with draggable nodes & Bezier wires, 1-click PBR presets: `Chrome`, `Gold`, `Matte Plastic`, `Cyber Neon`, `Obsidian`, `Emerald`, `Copper`, `Stone`; live Principled BSDF parameters; World Lighting & Post-FX presets).
   - **Animation:** Opens **Animation & Keyframe Studio 8.0** with a real-time **Keyframe Track Animator** (insert/jump/clear keyframes, smooth interpolation of `Position`, `Rotation`, `Scale` during playback) plus `SkinnedMeshComponent` & 2-Bone IK controls.
   - **Scripting:** Full **Lua Script Studio 8.0** with multi-line editor, live buffer execution, `Save & Attach to Selected`, and OOP templates (`Rotator`, `PulseLight`, `OrbitMotion`, `HelloRL8`).
   - **Diagnostics:** **Hardware Diagnostics & Profiler 8.0** with 120-frame FPS/FrameTime graphs, Avg FPS, 1% Low FPS, Min/Max ms, `MemoryStats` telemetry, GPU info, SubEngine toggles/UI, and dynamic DLL/`cdylib` module loader.
@@ -29,8 +35,15 @@ The engine is currently at the **Feature-Rich Internal Alpha / Pre-Release** sta
   - Dynamic `Y=0` 3D floor grid (`ViewportGrid3D`) aligned to full swapchain projection, `X`/`Z` axes, 3D selection bounding box, Light/Camera markers, 3D Compass Gizmo, Transform Gizmos (`G`/`R`/`S`), and quick camera views (`Top`, `Front`, `Persp`, `Focus [F]`).
 - **Workflow Tools:**
   - **Command Palette (`Ctrl+P`)** for instant commands, workspace/theme switching, spawning, and entity search.
-  - **Prefab System (`.rlprefab`)** with built-in prefabs (`Neon Pillar`, `Physics Crate Stack`, `Point Light Rig`, `AI Patrol Unit`).
-  - **Undo/Redo (`CommandHistory`)** & **Standalone Game Exporter**.
+  - **Scene Templates Gallery (`File -> New From Template`)**: `Empty 3D`, `Alpine Mountains + Player`, `Cyber City Showcase`, `AI Boids Arena`, `Physics & Ragdoll Sandbox`.
+  - **VFX & Particle Studio 8.0**, **Physics/Light Debug Wireframes**, **Prefab System (`.rlprefab`)**, **Undo/Redo (`CommandHistory`)**, and **Standalone Game Exporter**.
+
+### 2. Rendering, Ray/Path Tracing & GPU Compute
+- **Procedural Atmospheric Skybox (`skybox.hlsl`):** Horizon-to-zenith atmospheric scattering, sun disc, sunset glow, and night stars synced with `WorldEnvironment`.
+- **Gerstner Waves Water (`water.hlsl`):** 4-wave Gerstner displacement on `64×64` `WaterGrid`, analytical normals, Schlick Fresnel, sun specular, and wave-crest foam.
+- **GPU Compute Particles (500,000 Particles):** Compute shader + `ExecuteIndirect` (`DrawInstancedIndirect`) weather simulation (`Snow 500k`, `Cyber Rain`, `Sparks`).
+- **Path Tracer 8.0 (CPU Ray & Path Tracing):** Multi-threaded progressive path tracer with **Two-Level BVH (TLAS + BLAS)**, diffuse/glossy/metallic bounces, shadow rays, ACES tone mapping, PPM export, and `rl_raytrace_scene_ray` C-ABI.
+- **AI Boids 10k:** `BoidsSolver` accelerated with a **3D Spatial Hash Grid** supporting up to 10,000 boids in real time.
 
 ### 2. Procedural World Generator 8.0
 - **Continuous 3D Terrain Mesh (`80×80` vertices)** via `Mesh::CreateFromData` using Domain-Warped Ridged Multifractal + FBM noise, central-difference 3D normals, slope/height-aware vertex colors, and reflective `WaterSurface`.

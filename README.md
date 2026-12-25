@@ -1,7 +1,7 @@
 # RLengine 8.0 — Current Development Situation
 
 > **Status:** Active Internal Alpha / Editor & Rendering Modernization (Pre-Release)  
-> **Updated:** December 13, 2026  
+> **Updated:** December 25, 2026  
 > **Target Platform:** Windows x64 (C++23, CMake, MSVC)  
 > **Primary Backends:** DirectX 12 (Primary) + DirectX 11 (Fallback / Legacy / Wine) + Vulkan 1.3 RHI
 
@@ -15,9 +15,9 @@
 
 ## Executive Summary
 
-**RLengine 8.0** has completed its architectural migration into a new clean codebase (`RLengine 8`) and now has a **working, verified 3D engine core + full Blender-style Editor**. Both DirectX 12 and DirectX 11 automated smoke tests pass cleanly (`BUILD=0`, `DX12=0`, `DX11=0`).
+**RLengine 8.0** has completed its architectural migration into a new clean codebase (`RLengine 8`) and now has a **working, verified 3D engine core + full Blender-style Editor**. DirectX 12 and Vulkan 1.3 automated smoke tests pass cleanly (`BUILD=0`, `SMOKE_DX12=0`, `SMOKE_VK=0`), with DirectX 11 available as legacy fallback.
 
-The engine is currently at the **Feature-Rich Internal Alpha / Pre-Release** stage: core systems, editor workspaces, procedural 3D world generation, Lua entity scripting, built-in sub-engines, and C-ABI foundations are implemented and running live, while the full Rust SDK crate, complete Vulkan 1.3 backend implementation, and AI Solvers remain ahead on the 8.0 roadmap.
+The engine is currently at the **Feature-Rich Internal Alpha / Pre-Release** stage: core systems, editor workspaces, procedural 3D world generation, Lua entity scripting, built-in sub-engines, and C-ABI foundations are implemented and running live, alongside the Rust SDK (`rlengine_rs`), Vulkan 1.3 RHI (passing automated smoke tests), `AISolver` sub-engine, startup splash screen, 7-language main UI, and live-measured DX12 benchmarks. See [RLengine-8-status](https://github.com/idkhowtoname23/RLengine-8-status) for the full current status.
 
 ---
 
@@ -62,8 +62,8 @@ The engine is currently at the **Feature-Rich Internal Alpha / Pre-Release** sta
 
 ## What Remains for Full RLengine 8.0 Release
 
-1. **Rust Bridge Crate (`rlengine-rs`):** Safe idiomatic Rust wrapper and example `cdylib` sub-engine built on top of `RLengineCAPI.h`.
-2. **Full Vulkan 1.3 Backend:** Completing the Vulkan 1.3 RHI implementation beyond the current RHI interfaces and hooks.
-3. **AI Solvers:** Advanced AI navigation, steering, and solver modules.
-4. **Release Packaging & Benchmarks:** Multi-entity stress benchmarks and public binary release for 8.0.
+1. **Bug Fixes & Stability Polish:** Addressing remaining edge-case bugs across the editor, rendering, and gameplay workflows.
+2. **Procedural World Generation Polish:** Further improving biome variety, terrain/prop placement, and overall visual quality.
+3. **Remaining UI Localization:** Translating secondary sub-menus, popups, and studio panels beyond the 7-language main editor screen (`EN`, `RU`, `DE`, `ES`, `FR`, `JA`, `ZH`).
+4. **Full Public Release Packaging:** Final release-only build packaging (no full alpha builds planned; see [RLengine-8-Demo](https://github.com/idkhowtoname23/RLengine-8-Demo) for a possible trimmed demo).
 5. **And Much More:** Additional rendering, editor, tooling, and engine capabilities are planned and will be added on the road to the full RLengine 8.0 release.
